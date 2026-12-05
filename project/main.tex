@@ -1,0 +1,187 @@
+%============================================================================
+% Currículo em LaTeX — Lucas Miranda
+% Baseado no template "Jake's Resume" (Overleaf CV Gallery), adaptado para A4,
+% português brasileiro, leitura por sistemas ATS e compilação rápida local/Overleaf.
+%============================================================================
+\documentclass[a4paper,10pt]{article}
+
+\ifx\Umathchar\undefined
+  \usepackage[utf8]{inputenc}
+  \usepackage[T1]{fontenc}
+  \usepackage{lmodern}
+  \usepackage{microtype}
+  %TC:ignore
+  \input{glyphtounicode}
+  %TC:endignore
+  \pdfgentounicode=1
+\else
+  \usepackage{fontspec}
+\fi
+
+\usepackage[brazilian]{babel}
+\usepackage[left=1.35cm,right=1.35cm,top=1.15cm,bottom=1.15cm]{geometry}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage[dvipsnames,svgnames,x11names]{xcolor}
+\usepackage[hidelinks]{hyperref}
+
+%---------- CORES E ESTILO ----------
+\definecolor{accent}{HTML}{163A5F}   % Azul-marinho sóbrio (mude para 000000 p/ preto puro)
+\definecolor{bodytext}{HTML}{1A1A1A} % Cinza-escuro quase preto para leitura confortável
+\definecolor{muted}{HTML}{4A5568}    % Cinza-ardósia para subtítulos e datas
+
+\pagestyle{empty}
+\color{bodytext}
+\urlstyle{same}
+\raggedbottom
+\raggedright
+\setlength{\tabcolsep}{0in}
+\setlength{\parindent}{0pt}
+
+\hypersetup{
+  pdftitle={Curriculo - Lucas Miranda},
+  pdfauthor={Lucas Miranda},
+  pdfsubject={Ciencia de Dados e Desenvolvimento de Software Backend}
+}
+
+%---------- FORMATAÇÃO DE SEÇÕES ----------
+\titleformat{\section}{
+  \vspace{-4pt}\scshape\raggedright\large\color{accent}
+}{}{0em}{}[\color{accent}\titlerule \vspace{-5pt}]
+
+%---------- COMANDOS DO TEMPLATE ----------
+\newcommand{\resumeItem}[1]{
+  \item\small{#1\vspace{-1.5pt}}
+}
+
+\newcommand{\resumeSubheading}[4]{
+  \vspace{-1pt}\item
+  \begin{tabular*}{\textwidth}[t]{l@{\extracolsep{\fill}}r}
+    \textbf{#1} & {\small\color{muted}\textbf{#2}} \\
+    \textit{\small#3} & \textit{\small\color{muted}#4} \\
+  \end{tabular*}\vspace{-5.5pt}
+}
+
+\newcommand{\resumeProjectHeading}[2]{
+  \vspace{-1pt}\item
+  \begin{tabular*}{\textwidth}[t]{l@{\extracolsep{\fill}}r}
+    \small#1 & {\small\color{muted}\textbf{#2}} \\
+  \end{tabular*}\vspace{-5.5pt}
+}
+
+\newcommand{\resumeSubHeadingListStart}{\begin{itemize}[leftmargin=0pt, label={}, itemsep=4.5pt, topsep=2pt]}
+\newcommand{\resumeSubHeadingListEnd}{\end{itemize}\vspace{-4pt}}
+
+\newcommand{\resumeItemListStart}{\begin{itemize}[leftmargin=1.15em, label=\textcolor{accent}{\tiny$\bullet$}, itemsep=1.5pt, topsep=2pt]}
+\newcommand{\resumeItemListEnd}{\end{itemize}\vspace{-4pt}}
+
+%============================================================================
+\ifdefined\includeprivatecv
+  \InputIfFileExists{private.tex}{}{}
+\fi
+
+\begin{document}
+
+%---------- CABEÇALHO ----------
+\begin{center}
+  {\LARGE \bfseries \color{accent} LUCAS S. MIRANDA} \\[2pt]
+  {\small \color{muted} \textbf{Ciência de Dados $\cdot$ Desenvolvimento Backend $\cdot$ Inteligência Artificial}} \\[3pt]
+  \small
+  Niterói, RJ \;$|$\;
+  \ifdefined\cvphone \cvphone \;$|$\; \fi
+  \href{mailto:lucasmirandaniteroi@gmail.com}{\underline{lucasmirandaniteroi@gmail.com}} \;$|$\;
+  \href{https://github.com/zckfw}{\underline{github.com/zckfw}}
+  % \;$|$\; \href{https://linkedin.com/in/seu-perfil}{\underline{linkedin.com/in/seu-perfil}}
+\end{center}
+\vspace{-8pt}
+
+%---------- RESUMO PROFISSIONAL ----------
+\section{Resumo Profissional}
+{\small
+Graduando em Ciência da Computação na UFF (previsão 2027.1), com atuação prática em ciência de dados, estatística, automação e desenvolvimento backend. Integrante de iniciação científica no projeto de PD\&I UFF/Petrobras de Inteligência Artificial aplicada à predição de corrosão interna em dutos e equipamentos, atuando em engenharia de dados, imputação de séries temporais, implementação em Python de modelos de corrosão e criação de interfaces interativas, além de experiência prévia em software web e dispositivos em rede no projeto Monitora UFF.
+}
+\vspace{-4pt}
+
+%---------- EXPERIÊNCIA ----------
+\section{Experiência em Projetos e Desenvolvimento}
+\resumeSubHeadingListStart
+
+  \resumeSubheading
+    {Iniciação Científica em PD\&I — IA Aplicada à Corrosão Interna}{Jan. 2026 -- Presente}
+    {Universidade Federal Fluminense (Parceria Petrobras)}{Niterói, RJ}
+    \resumeItemListStart
+      \resumeItem{Participação no projeto \emph{Validação de Modelo de Corrosão Interna a partir de Técnicas de Inteligência Artificial}, voltado à caracterização e predição de processos corrosivos em dutos e equipamentos da Petrobras com Aprendizado de Máquina.}
+      \resumeItem{Desenvolvimento de pipeline de ETL em Arquitetura Medalhão conteinerizado com Docker, unificando fontes heterogêneas (produção, análises químicas, CO$_2$ e etc...) com validação física, conversão de unidades, painel e documentação em MkDocs.}
+      \resumeItem{Investigação de inconsistências e lacunas em séries temporais, desenvolvendo e avaliando experimentalmente estratégias de imputação apoiadas em padrões históricos para ampliar a disponibilidade das bases.}
+      \resumeItem{Implementação em Python de modelos determinísticos de corrosão interna, como Petrocorr e NORSOK M-506, utilizados como referência na avaliação de modelos de inteligência artificial. Automatização dos cálculos de pH, tensão de cisalhamento e taxa de corrosão, anteriormente realizados em planilhas, integrando-os em uma interface interativa.}
+    \resumeItemListEnd
+
+  \resumeSubheading
+    {Desenvolvedor de Software — Projeto Monitora UFF}{Abr. 2025 -- Dez. 2025}
+    {Universidade Federal Fluminense}{Niterói, RJ}
+    \resumeItemListStart
+      \resumeItem{Manutenção e evolução da plataforma web de videomonitoramento universitário com backend em Python (FastAPI) e frontend em React, atuando no desenvolvimento de APIs REST e visualização de câmeras em mapas interativos.}
+      \resumeItem{Implementação do controle remoto de câmeras móveis PTZ (Pan, Tilt e Zoom) via protocolo de rede ONVIF, estabelecendo a comunicação entre a aplicação e os dispositivos físicos para movimentação em tempo real pela interface.}
+      \resumeItem{Colaboração no desenvolvimento do módulo de Acompanhante Virtual, que calcula rotas pelos campus priorizando a maior cobertura de câmeras sob solicitação do usuário, viabilizando o acompanhamento visual do trajeto em tempo real por agentes de segurança integrado à gestão de chamados e tickets no GLPI.}
+    \resumeItemListEnd
+
+\resumeSubHeadingListEnd
+
+%---------- PROJETOS SELECIONADOS ----------
+\section{Projetos Selecionados}
+\resumeSubHeadingListStart
+
+  \resumeProjectHeading
+    {\textbf{Imputação de Séries Temporais (TCC)} $|$ \emph{Python, Pandas, NumPy, Estatística Aplicada}}{2026 -- Presente}
+    \resumeItemListStart
+      \resumeItem{Método estatístico para preenchimento de lacunas em dados operacionais de oleodutos a partir de trechos históricos com comportamento semelhante, avaliado ocultando valores reais para comparar erro (MAE) e cobertura frente à interpolação linear.}
+    \resumeItemListEnd
+
+  \resumeProjectHeading
+    {\textbf{Quadro de Horários UFF} $|$ \emph{Python, FastAPI, curl\_cffi, SQLite, React, TypeScript}}{2026}
+    \resumeItemListStart
+      \resumeItem{Aplicação web full-stack que consome as APIs da UFF com autenticação do aluno para consultar disciplinas e professores, planejar antecipadamente a grade horária e realizar a inscrição direta nas turmas, contornando a lentidão e as quedas do portal acadêmico no início do período.}
+    \resumeItemListEnd
+
+  \resumeProjectHeading
+    {\textbf{Anvil — Perfis Anônimos e Automação via MCP} $|$ \emph{C++, Python, CDP, MCP, curl\_cffi, WebSockets}}{2026}
+    \resumeItemListStart
+      \resumeItem{Gerenciador de perfis isolados do Chrome com controle de fingerprint contra rastreamento e detecção de automação, integrando protocolo CDP, servidor MCP e requisições com \texttt{curl\_cffi} para que agentes de IA extraiam dados e executem ações no navegador sem bloqueios.}
+    \resumeItemListEnd
+
+  \resumeProjectHeading
+    {\textbf{Extrair Planilhas} $|$ \emph{Python, PySide6 (Qt), openpyxl, xlrd, odfpy}}{2026}
+    \resumeItemListStart
+      \resumeItem{Aplicativo desktop multiplataforma (Windows/Linux) que extrai estruturadamente células e fórmulas de planilhas (\texttt{.xlsx}, \texttt{.xlsm}, \texttt{.xls} e \texttt{.ods}) para texto puro, facilitando o envio direto e a interpretação precisa dos dados por modelos de IA sem anexar o arquivo Excel.}
+    \resumeItemListEnd
+
+\resumeSubHeadingListEnd
+
+%---------- FORMAÇÃO ACADÊMICA E EXTENSÃO ----------
+\section{Formação Acadêmica e Extensão}
+\resumeSubHeadingListStart
+
+  \resumeSubheading
+    {Bacharelado em Ciência da Computação}{Previsão: Jul. 2027 (2027.1)}
+    {Universidade Federal Fluminense (UFF)}{Niterói, RJ}
+    \resumeItemListStart
+      \resumeItem{Extensão universitária: voluntário na organização e infraestrutura do workshop \emph{Inclusão e Letramento Digital de Pessoas Idosas: 20 anos do Projeto Incluir} (Instituto de Computação / UFF, nov. 2026).}
+    \resumeItemListEnd
+
+\resumeSubHeadingListEnd
+
+%---------- COMPETÊNCIAS TÉCNICAS E IDIOMAS ----------
+\section{Competências Técnicas e Idiomas}
+\begin{itemize}[leftmargin=0pt, label={}, itemsep=1.5pt, topsep=2pt]
+  \small\item{
+    \textbf{Linguagens:} Python, SQL, TypeScript, JavaScript, C++ \\[1.5pt]
+    \textbf{Backend, Web e Rede:} FastAPI, Flask, SQLAlchemy, Streamlit, APIs REST, React, PySide6 (Qt), WebSockets, ONVIF \\[1.5pt]
+    \textbf{Dados e Modelagem:} Pandas, NumPy, ETL, Arquitetura Medalhão, Séries Temporais, Imputação, Estatística, openpyxl \\[1.5pt]
+    \textbf{Bancos e Ferramentas:} PostgreSQL, MySQL, MariaDB, SQLite, Docker, Linux, Git, Power BI, LaTeX, MkDocs, Scrum \\[1.5pt]
+    \textbf{Idiomas:} Português (nativo) $\cdot$ Inglês (intermediário --- sólida leitura e compreensão oral)
+  }
+\end{itemize}
+
+\end{document}

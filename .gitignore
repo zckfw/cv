@@ -1,0 +1,26 @@
+# Mantem no Git apenas project/main.tex, Lucas_Miranda_CV.pdf, assets/ e README.md
+/build/
+/.vscode/
+/.agents/
+/AGENTS.md
+/build.ps1
+/project/private.tex
+/*.zip
+/*.docx
+/*.txt
+
+# Auxiliares LaTeX caso algum seja gerado fora de build/
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.lof
+*.log
+*.lot
+*.nav
+*.out
+*.snm
+*.synctex.gz
+*.toc
+*.vrb
